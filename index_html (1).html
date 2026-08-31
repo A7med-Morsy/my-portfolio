@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Morsy | Interactive Software & AI Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                        },
+                        accent: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-grid-pattern {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.3);
+            transform: translateY(-5px);
+        }
+        .glow-avatar {
+            box-shadow: 0 0 60px 10px rgba(99, 102, 241, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-500 to-accent-600 flex items-center justify-center font-extrabold text-lg text-white shadow-lg shadow-brand-500/30 group-hover:scale-110 transition-transform">
+                    AM
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-base text-white tracking-tight">Ahmed Morsy</span>
+                    <span class="text-xs text-brand-400 font-medium">Software & AI Engineer</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                <a href="#about" class="hover:text-brand-400 transition-colors">About</a>
+                <a href="#education" class="hover:text-brand-400 transition-colors">Track & Education</a>
+                <a href="#skills" class="hover:text-brand-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-brand-400 transition-colors">Projects</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-500 to-accent-600 hover:opacity-90 text-white transition-all shadow-lg shadow-brand-500/25">Contact Me</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 flex flex-col gap-4 text-slate-300 font-semibold">
+            <a href="#about" class="hover:text-brand-400">About</a>
+            <a href="#education" class="hover:text-brand-400">Track & Education</a>
+            <a href="#skills" class="hover:text-brand-400">Skills</a>
+            <a href="#projects" class="hover:text-brand-400">Projects</a>
+            <a href="#contact" class="text-brand-400">Contact Me</a>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen pt-32 pb-20 flex items-center justify-center overflow-hidden bg-grid-pattern">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/80 to-slate-950 pointer-events-none"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-accent-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 text-center relative z-10" data-aos="fade-up" data-aos-duration="1000">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 border border-brand-500/40 text-brand-400 text-xs sm:text-sm font-semibold mb-8 backdrop-blur-md shadow-xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-400 animate-ping"></span>
+                <span>Rowad Egypt Digital Initiative Trainee (DEPI)</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                Hi, I'm <span class="bg-gradient-to-r from-brand-400 via-accent-500 to-brand-500 bg-clip-text text-transparent">Ahmed Morsy</span>
+            </h1>
+            
+            <div class="text-xl sm:text-3xl text-slate-300 font-medium mb-10 h-12">
+                I am a <span id="typed-text" class="text-brand-400 font-bold border-b-2 border-brand-400"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#projects" class="px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 to-accent-600 hover:from-brand-400 hover:to-accent-500 text-white font-bold text-base shadow-xl shadow-brand-500/25 transition-all transform hover:scale-105 flex items-center gap-2">
+                    Explore My Work <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#contact" class="px-8 py-4 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-slate-500 text-slate-200 font-bold text-base transition-all hover:bg-slate-800 backdrop-blur-sm">
+                    Let's Connect
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 max-w-4xl mx-auto text-left" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card p-5 rounded-2xl transition-all">
+                    <div class="text-brand-400 text-3xl font-extrabold">C++ & SQL</div>
+                    <div class="text-slate-400 text-xs mt-1">Core Tech Stack</div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl transition-all">
+                    <div class="text-brand-400 text-3xl font-extrabold">Minia Univ.</div>
+                    <div class="text-slate-400 text-xs mt-1">CS & IT Major</div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl transition-all">
+                    <div class="text-brand-400 text-3xl font-extrabold">DEPI</div>
+                    <div class="text-slate-400 text-xs mt-1">Software Scholar</div>
+                </div>
+                <div class="glass-card p-5 rounded-2xl transition-all">
+                    <div class="text-brand-400 text-3xl font-extrabold">Algorithms</div>
+                    <div class="text-slate-400 text-xs mt-1">Data Structures</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-28 bg-slate-900/30 border-t border-b border-slate-800/60 relative">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-5 relative" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="relative w-full aspect-square rounded-3xl bg-gradient-to-tr from-brand-500 to-accent-600 p-1.5 glow-avatar overflow-hidden">
+                        <img src="watermarked_img_10514833450722471415.jpg" alt="Ahmed Morsy" class="w-full h-full object-cover rounded-2xl filter brightness-105 contrast-105">
+                    </div>
+                </div>
+
+                <div class="md:col-span-7" data-aos="fade-left" data-aos-duration="1000">
+                    <span class="text-brand-400 font-bold tracking-wider text-xs uppercase px-3 py-1 bg-brand-500/10 rounded-full border border-brand-500/20">About Me</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-6">
+                        Crafting High-Performance & Scalable Solutions
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed mb-6">
+                        I am a Computer Science student at Minia University passionate about building clean code, robust algorithms, and efficient relational database architectures.
+                    </p>
+                    <p class="text-slate-300 text-base leading-relaxed mb-8">
+                        Selected for the prestigious <strong class="text-white">Rowad Egypt Digital Initiative (DEPI)</strong>, I continuously refine my engineering skillset by applying Agile methodologies, database normalization, and artificial intelligence fundamentals.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl">
+                            <i class="fa-solid fa-code text-brand-400 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-200">Algorithmic Problem Solving</span>
+                        </div>
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl">
+                            <i class="fa-solid fa-database text-brand-400 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-200">Relational Database Design</span>
+                        </div>
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl">
+                            <i class="fa-solid fa-diagram-project text-brand-400 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-200">Agile & Sprint Execution</span>
+                        </div>
+                        <div class="flex items-center gap-3 glass-card p-3 rounded-xl">
+                            <i class="fa-solid fa-brain text-brand-400 text-lg"></i>
+                            <span class="text-sm font-semibold text-slate-200">Machine Learning Basics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-28">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-brand-400 font-bold tracking-wider text-xs uppercase px-3 py-1 bg-brand-500/10 rounded-full border border-brand-500/20">Qualification</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Education & Professional Track</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-3xl p-8 transition-all flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-semibold">2022 - Present</span>
+                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">B.Sc. in Computer Science & IT</h3>
+                        <p class="text-brand-400 font-semibold text-sm mb-4">Faculty of Computers & Information Technology - Minia University</p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Rigorous coursework in Data Structures, Advanced Algorithms, Computer Networking, Operating Systems, and Relational Database Systems.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-800 pt-4 flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg">Data Structures</span>
+                        <span class="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg">Databases</span>
+                        <span class="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg">Software Engineering</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 transition-all relative overflow-hidden flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 bg-accent-600 text-white text-xs font-bold px-4 py-1.5 rounded-bl-xl shadow-md">MCIT Scholarship</div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-accent-500/10 text-accent-500 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-semibold">Ministry of Communications Initiative</span>
+                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">Rowad Egypt Digital Initiative (DEPI)</h3>
+                        <p class="text-accent-500 font-semibold text-sm mb-4">Software Engineering & Development Track</p>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Specialized technical training program focused on full-lifecycle software engineering, Agile frameworks, team sprint delivery, and enterprise documentation.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-800 pt-4 flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg">Agile & Sprint</span>
+                        <span class="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg">RACI Matrix</span>
+                        <span class="text-xs bg-slate-800/80 text-slate-300 px-3 py-1 rounded-lg">BOOST Framework</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-28 bg-slate-900/30 border-t border-slate-800/60">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-brand-400 font-bold tracking-wider text-xs uppercase px-3 py-1 bg-brand-500/10 rounded-full border border-brand-500/20">Skillset</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Technical Proficiency</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-6 rounded-2xl transition-all" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-terminal"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Core Development</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-300 font-semibold">C++ & OOP</span>
+                                <span class="text-brand-400 font-bold">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-500 to-accent-500 h-full w-[90%] transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-300 font-semibold">SQL & Relational Databases</span>
+                                <span class="text-brand-400 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-500 to-accent-500 h-full w-[85%] transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-slate-300 font-semibold">ERD Plus Diagramming</span>
+                                <span class="text-brand-400 font-bold">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-brand-500 to-accent-500 h-full w-[88%] transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl transition-all" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-accent-500/10 text-accent-500 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-sitemap"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Algorithms & Systems</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-brand-400"></i>
+                            <span>Data Structures (Lists, Graphs, Heaps, Stacks)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-brand-400"></i>
+                            <span>Sorting & Searching Complexity</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-brand-400"></i>
+                            <span>Wi-Fi 6 & Layer 2 Network Protocols</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-brand-400"></i>
+                            <span>Machine Learning & Model Basics</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl transition-all" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Project Engineering</h3>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>Agile Framework & Sprint Management</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>RACI Governance Matrices</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>Technical Writing & ISO Definitions</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-check text-emerald-400"></i>
+                            <span>BOOST Communication Standard</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-28">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-brand-400 font-bold tracking-wider text-xs uppercase px-3 py-1 bg-brand-500/10 rounded-full border border-brand-500/20">Portfolio Repositories</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">Featured Projects & GitHub</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-3xl p-8 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-semibold">Database Systems</span>
+                            <i class="fa-solid fa-database text-2xl text-slate-600 group-hover:text-brand-400 transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Enterprise Database Schema & SQL Optimization</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Architected relational database schemas and Entity-Relationship Diagrams (ERDs) for enterprise operations and social media platforms, writing normalized SQL queries and integrity rules.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6 pt-4 border-t border-slate-800">
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md">SQL</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md">ERD Plus</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md">Database Normalization</span>
+                        </div>
+                        <a href="https://github.com/your-username/database-project" target="_blank" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-brand-500 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-brand-500/20">
+                            <i class="fa-brands fa-github text-lg"></i> View Source Code on GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-8 transition-all flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-accent-500/10 text-accent-400 text-xs font-semibold">Network Architecture</span>
+                            <i class="fa-solid fa-network-wired text-2xl text-slate-600 group-hover:text-accent-400 transition-colors"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Wi-Fi 6 (IEEE 802.11ax) Protocol Analysis</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Comprehensive research paper analyzing Wi-Fi 6 standards, Layer 2 switching mechanics, Go-Back-N ARQ error control, and hardware specs according to university academic guidelines.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-6 pt-4 border-t border-slate-800">
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md">IEEE 802.11ax</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md">Layer 2 Protocols</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-md">Network Analysis</span>
+                        </div>
+                        <a href="https://github.com/your-username/wifi6-research" target="_blank" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-accent-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 group-hover:shadow-lg group-hover:shadow-accent-500/20">
+                            <i class="fa-brands fa-github text-lg"></i> View Repository on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-28 bg-slate-900/30 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center" data-aos="fade-up">
+            <span class="text-brand-400 font-bold tracking-wider text-xs uppercase px-3 py-1 bg-brand-500/10 rounded-full border border-brand-500/20">Contact</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-6">Let's Build Something Exceptional</h2>
+            <p class="text-slate-400 max-w-xl mx-auto mb-10 text-sm leading-relaxed">
+                Open to full-stack & software engineering opportunities, internships, and research collaborations.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 mb-12">
+                <a href="mailto:ahmed.morsy@example.com" class="glass-card px-6 py-4 rounded-2xl text-slate-200 transition-all flex items-center gap-3">
+                    <i class="fa-solid fa-envelope text-brand-400 text-lg"></i>
+                    <span class="text-sm font-semibold">ahmed.morsy@email.com</span>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="glass-card px-6 py-4 rounded-2xl text-slate-200 transition-all flex items-center gap-3">
+                    <i class="fa-brands fa-linkedin text-brand-400 text-lg"></i>
+                    <span class="text-sm font-semibold">LinkedIn Profile</span>
+                </a>
+                <a href="https://github.com" target="_blank" class="glass-card px-6 py-4 rounded-2xl text-slate-200 transition-all flex items-center gap-3">
+                    <i class="fa-brands fa-github text-brand-400 text-lg"></i>
+                    <span class="text-sm font-semibold">GitHub Profile</span>
+                </a>
+            </div>
+
+            <div class="text-slate-500 text-xs flex items-center justify-center gap-2">
+                <i class="fa-solid fa-location-dot text-brand-400"></i>
+                <span>Minya, Egypt</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-slate-950 border-t border-slate-900 text-center text-slate-500 text-xs">
+        <div class="max-w-7xl mx-auto px-6">
+            <p>© 2026 Ahmed Morsy. Designed for Rowad Egypt Digital Initiative (DEPI) Final Submission.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            duration: 800,
+            easing: 'ease-out-cubic'
+        });
+
+        // Initialize Typewriter Effect
+        var typed = new Typed('#typed-text', {
+            strings: [
+                'Computer Science Student',
+                'C++ & SQL Developer',
+                'DEPI Software Scholar',
+                'Aspiring AI Engineer'
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 1800,
+            loop: true
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
